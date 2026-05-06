@@ -1,7 +1,7 @@
 # ============================================================
 # DAY 3 — AI Credit Risk Assessment System
 # Streamlit Web Application
-# Run: streamlit run app.py
+# Run: streamlit run streamlit_app.py
 # ============================================================
 
 import streamlit as st
@@ -175,8 +175,8 @@ st.markdown("""
 # ============================================================
 @st.cache_resource
 def load_artifacts():
-    rf       = joblib.load('rf_model.pkl')
-    features = joblib.load('features.pkl')
+    rf       = joblib.load('random_forest_model.pkl')
+    features = joblib.load('feature_list.pkl')
     explainer = shap.TreeExplainer(rf)
     return rf, features, explainer
 
@@ -184,7 +184,7 @@ try:
     model, FEATURES, explainer = load_artifacts()
     model_loaded = True
 except Exception as e:
-    st.error(f"Could not load model files. Make sure rf_model.pkl and features.pkl are in the same folder.\nError: {e}")
+    st.error(f"Could not load model files. Make sure random_forest_model.pkl and feature_list.pkl are in the same folder.\nError: {e}")
     model_loaded = False
     st.stop()
 

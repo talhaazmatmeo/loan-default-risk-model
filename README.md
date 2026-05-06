@@ -9,7 +9,7 @@ This repository includes:
 
 ## Project Highlights
 
-- Dataset: `cs-training.csv` and `cs-test.csv`
+- Dataset: `credit_train_raw.csv` and `credit_test_raw.csv`
 - Best model family: tree-based models (Random Forest and XGBoost)
 - Class imbalance handling: SMOTE
 - Explainability: SHAP values
@@ -17,13 +17,13 @@ This repository includes:
 
 ## Repository Structure
 
-- `day1_eda_preprocessing.py`: data cleaning, feature engineering, visualizations
-- `day2_model_training.py`: training, evaluation, SHAP analysis, model artifact export
-- `day2_fix_visualizations.py`: plotting fixes/refinements
-- `app.py`: Streamlit inference app
+- `01_eda_preprocessing.py`: data cleaning, feature engineering, visualizations
+- `02_model_training.py`: training, evaluation, SHAP analysis, model artifact export
+- `02_visualization_regeneration.py`: plotting fixes/refinements
+- `streamlit_app.py`: Streamlit inference app
 - `requirements.txt`: project dependencies
-- `cs-training-clean.csv`: cleaned dataset generated from Day 1
-- `rf_model.pkl`, `xgb_model.pkl`, `scaler.pkl`, `features.pkl`: saved model artifacts
+- `credit_train_clean.csv`: cleaned dataset generated from Day 1
+- `random_forest_model.pkl`, `xgboost_model.pkl`, `standard_scaler.pkl`, `feature_list.pkl`: saved model artifacts
 
 ## Tech Stack
 
@@ -69,31 +69,31 @@ pip install -r requirements.txt
 ### Step A: EDA + preprocessing
 
 ```bash
-python day1_eda_preprocessing.py
+python 01_eda_preprocessing.py
 ```
 
 Generated outputs include:
-- `cs-training-clean.csv`
-- `day1_eda_charts.png`
+- `credit_train_clean.csv`
+- `eda_overview.png`
 
 ### Step B: Model training + explainability
 
 ```bash
-python day2_model_training.py
+python 02_model_training.py
 ```
 
 Generated outputs include:
-- `rf_model.pkl`
-- `xgb_model.pkl`
-- `scaler.pkl`
-- `features.pkl`
-- `day2_model_results.png`
-- `day2_shap_bar.png`
+- `random_forest_model.pkl`
+- `xgboost_model.pkl`
+- `standard_scaler.pkl`
+- `feature_list.pkl`
+- `model_results_overview.png`
+- `shap_importance_bar.png`
 
 ### Step C: Launch Streamlit app
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
 ```
 
 Then open the local URL shown in your terminal (usually `http://localhost:8501`).
@@ -111,7 +111,7 @@ Then open the local URL shown in your terminal (usually `http://localhost:8501`)
 
 ## Notes
 
-- Ensure model files (`rf_model.pkl` and `features.pkl`) are present before launching `app.py`.
+- Ensure model files (`random_forest_model.pkl` and `feature_list.pkl`) are present before launching `streamlit_app.py`.
 - If running scripts from a different working directory, use absolute paths or run from project root.
 
 ## Suggested GitHub Repository Name

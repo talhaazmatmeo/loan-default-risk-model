@@ -1,7 +1,7 @@
 # ============================================================
 # DAY 1 — Credit Risk Assessment
 # EDA + Preprocessing
-# Dataset: cs-training.csv (Give Me Some Credit — Kaggle)
+# Dataset: credit_train_raw.csv (Give Me Some Credit — Kaggle)
 # ============================================================
 
 import pandas as pd
@@ -23,7 +23,7 @@ print("=" * 55)
 print("STEP 1: Loading dataset")
 print("=" * 55)
 
-df = pd.read_csv('cs-training.csv', index_col=0)
+df = pd.read_csv('credit_train_raw.csv', index_col=0)
 
 print(f"Shape          : {df.shape}")
 print(f"Rows           : {df.shape[0]:,}")
@@ -175,8 +175,8 @@ print("\n" + "=" * 55)
 print("STEP 8: Saving clean dataset")
 print("=" * 55)
 
-df.to_csv('cs-training-clean.csv', index=False)
-print(f"  ✓ Saved: cs-training-clean.csv")
+df.to_csv('credit_train_clean.csv', index=False)
+print(f"  ✓ Saved: credit_train_clean.csv")
 print(f"  Final shape: {df.shape[0]:,} rows × {df.shape[1]} columns")
 
 # ============================================================
@@ -245,9 +245,9 @@ ax.set_xlabel('log(Monthly Income + 1)')
 ax.legend()
 
 plt.tight_layout()
-plt.savefig('day1_eda_charts.png', dpi=150, bbox_inches='tight')
+plt.savefig('eda_overview.png', dpi=150, bbox_inches='tight')
 plt.close()
-print("  ✓ Saved: day1_eda_charts.png")
+print("  ✓ Saved: eda_overview.png")
 
 # ============================================================
 # SUMMARY
@@ -261,8 +261,8 @@ print(f"""
   Outliers          : Capped at 99th percentile
   New features      : 4 engineered features added
   Class imbalance   : ~13:1 (will fix with SMOTE on Day 2)
-  Clean file saved  : cs-training-clean.csv
-  Charts saved      : day1_eda_charts.png
+    Clean file saved  : credit_train_clean.csv
+    Charts saved      : eda_overview.png
 
   Ready for Day 2 → Model Training (Random Forest + XGBoost)
 """)

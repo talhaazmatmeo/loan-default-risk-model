@@ -1,6 +1,6 @@
 # ============================================================
 # DAY 2 — FIX: Regenerate visualizations only
-# Run this after day2_model_training.py
+# Run this after 02_model_training.py
 # ============================================================
 
 import pandas as pd
@@ -21,12 +21,12 @@ AMB  = '#f59e0b'
 
 # ── Load saved models and data ───────────────────────────────
 print("Loading models and data...")
-rf       = joblib.load('rf_model.pkl')
-xgb      = joblib.load('xgb_model.pkl')
-scaler   = joblib.load('scaler.pkl')
-FEATURES = joblib.load('features.pkl')
+rf       = joblib.load('random_forest_model.pkl')
+xgb      = joblib.load('xgboost_model.pkl')
+scaler   = joblib.load('standard_scaler.pkl')
+FEATURES = joblib.load('feature_list.pkl')
 
-df = pd.read_csv('cs-training-clean.csv')
+df = pd.read_csv('credit_train_clean.csv')
 df = df.drop(columns=['AgeGroup'], errors='ignore')
 
 TARGET = 'SeriousDlqin2yrs'
@@ -159,9 +159,9 @@ ax.set_title('SHAP — Mean Feature Impact', fontweight='bold')
 ax.set_xlabel('Mean |SHAP value|')
 
 plt.tight_layout()
-plt.savefig('day2_model_results.png', dpi=150, bbox_inches='tight')
+plt.savefig('model_results_overview.png', dpi=150, bbox_inches='tight')
 plt.close()
-print("✓ Saved: day2_model_results.png")
+print("✓ Saved: model_results_overview.png")
 
 # ── Figure 2: SHAP bar summary ────────────────────────────────
 plt.figure(figsize=(10, 6))
@@ -169,9 +169,9 @@ shap.summary_plot(sv, X_sample, plot_type='bar',
                   feature_names=FEATURES, show=False)
 plt.title('SHAP Feature Importance (Bar)', fontweight='bold')
 plt.tight_layout()
-plt.savefig('day2_shap_bar.png', dpi=150, bbox_inches='tight')
+plt.savefig('shap_importance_bar.png', dpi=150, bbox_inches='tight')
 plt.close()
-print("✓ Saved: day2_shap_bar.png")
+print("✓ Saved: shap_importance_bar.png")
 
 # ── Final summary ─────────────────────────────────────────────
 print(f"""
@@ -179,8 +179,8 @@ print(f"""
   DAY 2 COMPLETE
   Best Model  : Random Forest
   AUC-ROC     : {rf_auc:.4f}
-  Charts saved: day2_model_results.png
-                day2_shap_bar.png
+    Charts saved: model_results_overview.png
+                                shap_importance_bar.png
   Ready for Day 3 → Streamlit App
 ╚══════════════════════════════════════════════╝
 """)

@@ -1,7 +1,7 @@
 # ============================================================
 # DAY 2 — Credit Risk Assessment
 # Model Training: Random Forest + XGBoost + SHAP
-# Input: cs-training-clean.csv (from Day 1)
+# Input: credit_train_clean.csv (from Day 1)
 # ============================================================
 
 import pandas as pd
@@ -33,7 +33,7 @@ print("=" * 55)
 print("STEP 1: Loading clean dataset")
 print("=" * 55)
 
-df = pd.read_csv('cs-training-clean.csv')
+df = pd.read_csv('credit_train_clean.csv')
 print(f"  Shape: {df.shape[0]:,} rows x {df.shape[1]} columns")
 
 # Drop non-numeric columns for modeling
@@ -223,15 +223,15 @@ print("\n" + "=" * 55)
 print("STEP 10: Saving model and artifacts")
 print("=" * 55)
 
-joblib.dump(rf,      'rf_model.pkl')
-joblib.dump(xgb,     'xgb_model.pkl')
-joblib.dump(scaler,  'scaler.pkl')
-joblib.dump(FEATURES,'features.pkl')
+joblib.dump(rf,      'random_forest_model.pkl')
+joblib.dump(xgb,     'xgboost_model.pkl')
+joblib.dump(scaler,  'standard_scaler.pkl')
+joblib.dump(FEATURES,'feature_list.pkl')
 
-print("  ✓ rf_model.pkl")
-print("  ✓ xgb_model.pkl")
-print("  ✓ scaler.pkl")
-print("  ✓ features.pkl")
+print("  ✓ random_forest_model.pkl")
+print("  ✓ xgboost_model.pkl")
+print("  ✓ standard_scaler.pkl")
+print("  ✓ feature_list.pkl")
 
 # ============================================================
 # STEP 11 — VISUALIZATIONS (for PPT)
@@ -320,9 +320,9 @@ ax.set_title('SHAP — Mean Feature Impact', fontweight='bold')
 ax.set_xlabel('Mean |SHAP value|')
 
 plt.tight_layout()
-plt.savefig('day2_model_results.png', dpi=150, bbox_inches='tight')
+plt.savefig('model_results_overview.png', dpi=150, bbox_inches='tight')
 plt.close()
-print("  ✓ Saved: day2_model_results.png")
+print("  ✓ Saved: model_results_overview.png")
 
 # SHAP waterfall for one sample
 plt.figure(figsize=(10, 6))
@@ -330,9 +330,9 @@ shap.summary_plot(sv, X_sample, plot_type='bar',
                   feature_names=FEATURES, show=False)
 plt.title('SHAP Feature Importance (Bar)', fontweight='bold')
 plt.tight_layout()
-plt.savefig('day2_shap_bar.png', dpi=150, bbox_inches='tight')
+plt.savefig('shap_importance_bar.png', dpi=150, bbox_inches='tight')
 plt.close()
-print("  ✓ Saved: day2_shap_bar.png")
+print("  ✓ Saved: shap_importance_bar.png")
 
 # ============================================================
 # FINAL SUMMARY
@@ -348,12 +348,12 @@ print(f"""
   SHAP values       : Computed for 500 test samples
 
   Saved files:
-    rf_model.pkl          ← main model for the app
-    xgb_model.pkl         ← challenger model
-    scaler.pkl            ← for logistic regression
-    features.pkl          ← feature list for app
-    day2_model_results.png
-    day2_shap_bar.png
+    random_forest_model.pkl  ← main model for the app
+    xgboost_model.pkl        ← challenger model
+    standard_scaler.pkl      ← for logistic regression
+    feature_list.pkl         ← feature list for app
+    model_results_overview.png
+    shap_importance_bar.png
 
   Ready for Day 3 → Streamlit Web App
 """)
